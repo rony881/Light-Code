@@ -91,7 +91,7 @@ class OutputPanel(BaseWidget):
     def clear_output(self) -> None:
         self.output_view.clear()
 
-    def show_finished(self):
+    def show_finished(self, exit_code):
         self._append(f"\n[process finished with exit code {exit_code}]\n")
 
     def set_file_name(self, path: str) -> None:
