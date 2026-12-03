@@ -375,10 +375,6 @@ class MainWindow(QMainWindow):
         self.settings_widget.raise_()
         self.settings_widget.activateWindow()
 
-    def open_shortcuts_editor(self):
-        """Open keyboard shortcut settings."""
-        pass
-
     def open_theme_settings(self):
         """Open theme settings."""
         pass
