@@ -78,12 +78,11 @@ class MenuBar(MenuBaseWidget):
             "Build": [
                 MenuItem("Run python file", handler=win.run_file, shortcut="Ctrl+R")
             ],
-            "Settings": [
+            "Preferences": [
                 MenuItem(
-                    "Preferences...", handler=win.open_preferences, shortcut="Ctrl+,"
+                    "Open settings", handler=win.open_preferences, shortcut="Ctrl+,"
                 ),
-                MenuItem("Keyboard Shortcuts...", handler=win.open_shortcuts_editor),
-                MenuItem("Theme...", handler=win.open_theme_settings),
+                MenuItem("Themes...", handler=win.open_theme_settings),
             ],
             "About": [
                 MenuItem("About Editor", handler=win.show_about_dialog),
