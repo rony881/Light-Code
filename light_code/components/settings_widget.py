@@ -28,6 +28,20 @@ QLabel{
 }
 """
 
+STYLESHEET = """
+    background: #0A0E14;
+"""
+
+def make_header(text: str):
+    header = QLabel(text=text)
+    header.setStyleSheet(header_stylesheet)
+    return header
+
+def make_subheader(text: str):
+    sub_header =make_header(text=text)
+    sub_header.setStyleSheet(subheader_stylesheet)
+    return sub_header
+
 class SettingsWidget(BaseWidget):
     settings_changed = pyqtSignal(str) 
     
@@ -36,6 +50,7 @@ class SettingsWidget(BaseWidget):
         self.setWindowFlag(Qt.WindowType.Window)
         self.setWindowTitle("Light Code Settings")
         self.resize(420, 500)
+        self.setStyleSheet(STYLESHEET)
         
         self.setup_ui()
         self.update_display()
@@ -51,7 +66,8 @@ class SettingsWidget(BaseWidget):
         self.reset_button.clicked.connect(self.reset_settings)
         self.save_button = QPushButton("Save")
         self.save_button.clicked.connect(self.save)
-        
+
+        button_layout.addWidget(make_header("Settings"))
         button_layout.addStretch()
         button_layout.addWidget(self.reset_button)
         button_layout.addWidget(self.save_button)
@@ -59,17 +75,15 @@ class SettingsWidget(BaseWidget):
         self.add(button_layout)
         
         # Window Settings
-        ws_lbl = self._make_header("Window Settings")
-        self.add(ws_lbl)
+        self.add(make_subheader("Window Settings"))
 
-        w_font_family_lbl = self._make_subheader("Window Font Family")
-        self.add(w_font_family_lbl)
+        self.add(make_subheader("Window Font Family"))
 
         self.window_font_family = QFontComboBox()
         self.add(self.window_font_family)
 
-        w_font_size_lbl = self._make_subheader("Window Font Size")
-        self.add(w_font_size_lbl)
+        make_subheader("Window Font Size")
+        self.add(make_subheader("Window Font Size"))
         
         self.window_font_size = QSpinBox()
         self.window_font_size.setRange(8, 50)
@@ -77,11 +91,9 @@ class SettingsWidget(BaseWidget):
         self.add(self.window_font_size)
  
         # Editor settings
-        es_lbl = self._make_header("Editor Settings")
-        self.add(es_lbl)
+        self.add(make_header("Editor Settings"))
 
-        e_font_family_lbl = self._make_subheader("Editor Font Family")
-        self.add(e_font_family_lbl)
+        self.add(make_subheader("Editor Font Family"))
 
         self.editor_font_family = QFontComboBox()
         self.add(self.editor_font_family)
@@ -105,16 +117,6 @@ class SettingsWidget(BaseWidget):
         self.window_font_size.setValue(settings.get("window_font_size"))
         self.editor_font_family.setCurrentFont(QFont(settings.get("editor_font_family")))
         self.editor_font_size.setValue(settings.get("editor_font_size"))
-
-    def _make_header(self, text: str):
-        header = QLabel(text=text)
-        header.setStyleSheet(header_stylesheet)
-        return header
-
-    def _make_subheader(self, text: str):
-        sub_header = self._make_header(text=text)
-        sub_header.setStyleSheet(subheader_stylesheet)
-        return sub_header
 
     def save(self):
         settings.set("window_font_family", self.window_font_family.currentFont().family())
