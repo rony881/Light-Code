@@ -395,8 +395,8 @@ class MainWindow(QMainWindow):
     # Help
     # ─────────────────────────────────────────────
 
-    def open_docs(self):
-        """Open the editor documentation."""
+    def show_key_shortcuts(self):
+        """Open the editor keyboard shortcuts."""
         pass
 
     def report_issue(self):
