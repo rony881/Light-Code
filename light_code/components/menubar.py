@@ -89,7 +89,7 @@ class MenuBar(MenuBaseWidget):
                 MenuItem("Check for Updates...", handler=win.check_for_updates),
             ],
             "Help": [
-                MenuItem("Documentation", handler=win.open_docs, shortcut="F1"),
+                MenuItem("Keyboard Shortcuts", handler=win.show_key_shortcuts, shortcut="F1"),
                 MenuItem("Report Issue...", handler=win.report_issue),
             ],
         }
