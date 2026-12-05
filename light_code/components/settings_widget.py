@@ -57,7 +57,7 @@ class SettingsWidget(BaseWidget):
     
     def setup_ui(self):    
         self.main_layout.setContentsMargins(15,15,15,15)
-        self.main_layout.setSpacing(10)
+        self.main_layout.setSpacing(16)
 
         # Buttons
         button_layout = QHBoxLayout()
@@ -79,21 +79,9 @@ class SettingsWidget(BaseWidget):
         self.add(self.window_settings)
 
         # Editor settings
-        self.add(make_header("Editor Settings"))
-
-        self.add(make_subheader("Editor Font Family"))
-
-        self.editor_font_family = QFontComboBox()
-        self.add(self.editor_font_family)
-
-        e_font_size_lbl = QLabel("Editor Font Size")
-        e_font_size_lbl.setObjectName("settings_subheaders")
-        self.add(e_font_size_lbl)
-
-        self.editor_font_size = QSpinBox()
-        self.editor_font_size.setRange(8, 50)
-        self.add(self.editor_font_size)
-        
+        self.editor_settings = EditorSettingsWidget(self)
+        self.add(self.editor_settings)
+       
         self.main_layout.addStretch()
 
     def reset_settings(self):
@@ -103,14 +91,14 @@ class SettingsWidget(BaseWidget):
     def update_display(self):
         self.window_settings.window_font_family.setCurrentFont(QFont(settings.get("window_font_family")))
         self.window_settings.window_font_size.setValue(settings.get("window_font_size"))
-        self.editor_font_family.setCurrentFont(QFont(settings.get("editor_font_family")))
-        self.editor_font_size.setValue(settings.get("editor_font_size"))
+        self.editor_settings.editor_font_family.setCurrentFont(QFont(settings.get("editor_font_family")))
+        self.editor_settings.editor_font_size.setValue(settings.get("editor_font_size"))
 
     def save(self):
         settings.set("window_font_family", self.window_settings.window_font_family.currentFont().family())
         settings.set("window_font_size", self.window_settings.window_font_size.value())
-        settings.set("editor_font_family", self.editor_font_family.currentFont().family())
-        settings.set("editor_font_size", self.editor_font_size.value())
+        settings.set("editor_font_family", self.editor_settings.editor_font_family.currentFont().family())
+        settings.set("editor_font_size", self.editor_settings.editor_font_size.value())
         logger.info("Settings Saved")
 
 
@@ -120,14 +108,32 @@ class WindowSettingsWidget(BaseWidget):
         self.add(make_subheader("Window Settings"))
         self.add(make_subheader("Window Font Family"))
 
-        self.window_font_family = QFontComboBox()
+        self.window_font_family = QFontComboBox(self)
         self.add(self.window_font_family)
 
         make_subheader("Window Font Size")
         self.add(make_subheader("Window Font Size"))
         
-        self.window_font_size = QSpinBox()
+        self.window_font_size = QSpinBox(self)
         self.window_font_size.setRange(8, 50)
         self.window_font_size.setSuffix(" px")
         self.add(self.window_font_size)
  
+
+class EditorSettingsWidget(BaseWidget):
+    def __init__(self, parent=None) -> None:
+        super().__init__(parent)
+        self.add(make_header("Editor Settings"))
+        self.add(make_subheader("Editor Font Family"))
+
+        self.editor_font_family = QFontComboBox(self)
+        self.add(self.editor_font_family)
+
+        e_font_size_lbl = QLabel("Editor Font Size")
+        e_font_size_lbl.setObjectName("settings_subheaders")
+        self.add(e_font_size_lbl)
+
+        self.editor_font_size = QSpinBox(self)
+        self.editor_font_size.setRange(8, 50)
+        self.add(self.editor_font_size)
+        
