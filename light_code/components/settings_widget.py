@@ -56,7 +56,7 @@ class SettingsWidget(BaseWidget):
         self.update_display()
     
     def setup_ui(self):    
-        self.main_layout.setContentsMargins(15,15,15,15)
+        self.main_layout.setContentsMargins(10,15,15,15)
         self.main_layout.setSpacing(16)
 
         # Buttons
@@ -76,10 +76,12 @@ class SettingsWidget(BaseWidget):
         
         # Window Settings
         self.window_settings = WindowSettingsWidget(self)
+        self.add(make_header("Window Settings"))
         self.add(self.window_settings)
 
         # Editor settings
         self.editor_settings = EditorSettingsWidget(self)
+        self.add(make_header("Editor Settings"))
         self.add(self.editor_settings)
        
         self.main_layout.addStretch()
@@ -105,14 +107,15 @@ class SettingsWidget(BaseWidget):
 class WindowSettingsWidget(BaseWidget):
     def __init__(self, parent=None) -> None:
         super().__init__(parent)
-        self.add(make_subheader("Window Settings"))
-        self.add(make_subheader("Window Font Family"))
+        self.main_layout.setContentsMargins(15, 5, 5, 5)
+        self.main_layout.setSpacing(10)
+        
+        self.add(make_subheader("Window Font Family:"))
 
         self.window_font_family = QFontComboBox(self)
         self.add(self.window_font_family)
 
-        make_subheader("Window Font Size")
-        self.add(make_subheader("Window Font Size"))
+        self.add(make_subheader("Window Font Size:"))
         
         self.window_font_size = QSpinBox(self)
         self.window_font_size.setRange(8, 50)
@@ -123,16 +126,14 @@ class WindowSettingsWidget(BaseWidget):
 class EditorSettingsWidget(BaseWidget):
     def __init__(self, parent=None) -> None:
         super().__init__(parent)
-        self.add(make_header("Editor Settings"))
-        self.add(make_subheader("Editor Font Family"))
-
+        self.main_layout.setContentsMargins(15, 5, 5, 5)
+        self.main_layout.setSpacing(10)
+        
+        self.add(make_subheader("Editor Font Family:"))
         self.editor_font_family = QFontComboBox(self)
         self.add(self.editor_font_family)
 
-        e_font_size_lbl = QLabel("Editor Font Size")
-        e_font_size_lbl.setObjectName("settings_subheaders")
-        self.add(e_font_size_lbl)
-
+        self.add(make_subheader("Editor Font Size:"))
         self.editor_font_size = QSpinBox(self)
         self.editor_font_size.setRange(8, 50)
         self.add(self.editor_font_size)
