@@ -76,12 +76,10 @@ class SettingsWidget(BaseWidget):
         
         # Window Settings
         self.window_settings = WindowSettingsWidget(self)
-        self.add(make_header("Window Settings"))
         self.add(self.window_settings)
 
         # Editor settings
         self.editor_settings = EditorSettingsWidget(self)
-        self.add(make_header("Editor Settings"))
         self.add(self.editor_settings)
        
         self.main_layout.addStretch()
@@ -110,13 +108,14 @@ class WindowSettingsWidget(BaseWidget):
         self.main_layout.setContentsMargins(15, 5, 5, 5)
         self.main_layout.setSpacing(10)
         
+        self.add(make_header("Window Settings"))
+        self.main_layout.addStretch()
+        
         self.add(make_subheader("Window Font Family:"))
-
         self.window_font_family = QFontComboBox(self)
         self.add(self.window_font_family)
 
         self.add(make_subheader("Window Font Size:"))
-        
         self.window_font_size = QSpinBox(self)
         self.window_font_size.setRange(8, 50)
         self.window_font_size.setSuffix(" px")
@@ -128,7 +127,10 @@ class EditorSettingsWidget(BaseWidget):
         super().__init__(parent)
         self.main_layout.setContentsMargins(15, 5, 5, 5)
         self.main_layout.setSpacing(10)
-        
+
+        self.add(make_header("Editor Settings"))
+        self.main_layout.addStretch()
+ 
         self.add(make_subheader("Editor Font Family:"))
         self.editor_font_family = QFontComboBox(self)
         self.add(self.editor_font_family)
