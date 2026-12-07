@@ -47,6 +47,7 @@ class MainWindow(QMainWindow):
         )
         self.setStyleSheet(self.read_style_sheet())
         self.apply_window_font()
+        settings.setting_changed.connect(self._on_setting_changed)
         self.settings_widget = None
 
         # ============= Central Widget ============
@@ -107,6 +108,10 @@ class MainWindow(QMainWindow):
         self.status_bar.setOutputBtnConn(self.show_output_panel)
         self.central_panel.cursor_moved.connect(self.status_bar.set_cursor_position)
         self.central_panel.language_changed.connect(self.status_bar.set_language)
+        
+    def _on_setting_changed(self, key, value):
+        if key in ("window_font_family", "window_font_size"):
+            self.apply_window_font()
 
     def apply_window_font(self):
         font = QFont(settings.get("window_font_family"))
