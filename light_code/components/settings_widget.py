@@ -24,7 +24,7 @@ QLabel{
 subheader_stylesheet = """
 QLabel{
     color: #b8b8b8;
-    font-size: 14;
+    font-size: 14px;
 }
 """
 
