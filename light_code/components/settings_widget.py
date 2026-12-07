@@ -32,6 +32,11 @@ STYLESHEET = """
     background: #0A0E14;
 """
 
+EDITABLE_KEYS = [
+    "window_font_family", "window_font_size",
+    "editor_font_family", "editor_font_size",
+]
+
 def make_header(text: str):
     header = QLabel(text=text)
     header.setStyleSheet(header_stylesheet)
@@ -44,6 +49,7 @@ def make_subheader(text: str):
 
 class SettingsWidget(BaseWidget):
     settings_changed = pyqtSignal(str) 
+    window_font_changed = pyqtSignal(str)
     
     def __init__(self, parent=None) -> None:
         super().__init__(parent)
@@ -53,6 +59,7 @@ class SettingsWidget(BaseWidget):
         self.setStyleSheet(STYLESHEET)
         
         self.setup_ui()
+        self.connect_changes()
         self.update_display()
     
     def setup_ui(self):    
@@ -83,6 +90,21 @@ class SettingsWidget(BaseWidget):
         self.add(self.editor_settings)
        
         self.main_layout.addStretch()
+        
+    def connect_changes(self):
+        w = self.window_settings
+        e = self.editor_settings
+        w.window_font_family.currentFontChanged.connect(
+            lambda f: settings.set("window_font_family", f.family())
+        )
+        w.window_font_size.valueChanged.connect(
+            lambda v: settings.set("window_font_size", v))
+        e.editor_font_family.currentFontChanged.connect(
+            lambda f: settings.set("editor_font_family", f.family()))
+        e.editor_font_size.valueChanged.connect(
+            lambda v: settings.set("editor_font_size", v))
+        w.window_font_size.setKeyboardTracking(False)
+        e.editor_font_size.setKeyboardTracking(False)
 
     def reset_settings(self):
         settings.reset()
