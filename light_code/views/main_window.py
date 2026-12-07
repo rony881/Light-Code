@@ -3,8 +3,9 @@
 from pathlib import Path
 
 from PyQt6.QtCore import Qt
-from PyQt6.QtGui import QIcon
+from PyQt6.QtGui import QFont, QIcon
 from PyQt6.QtWidgets import (
+    QApplication,
     QFileDialog,
     QMainWindow,
     QMessageBox,
@@ -45,6 +46,7 @@ class MainWindow(QMainWindow):
             settings.get("window_height")
         )
         self.setStyleSheet(self.read_style_sheet())
+        self.apply_window_font()
         self.settings_widget = None
 
         # ============= Central Widget ============
@@ -106,6 +108,11 @@ class MainWindow(QMainWindow):
         self.central_panel.cursor_moved.connect(self.status_bar.set_cursor_position)
         self.central_panel.language_changed.connect(self.status_bar.set_language)
 
+    def apply_window_font(self):
+        font = QFont(settings.get("window_font_family"))
+        font.setPixelSize(settings.get("window_font_size"))
+        QApplication.setFont(font)
+        self.setStyleSheet(self.read_style_sheet())
 
     def open_path(self, file_path: str) -> None:
         logger.info(f"Opening file from explorer: {file_path}")
@@ -171,8 +178,12 @@ class MainWindow(QMainWindow):
             self.set_right_panel_visible(True)
 
     def read_style_sheet(self, styleSheetFile: str = STYLE_SHEET_FILE) -> str:
-        style_sheet = read_file(styleSheetFile)
-        return style_sheet.text
+        qss = read_file(styleSheetFile).text
+        s = settings.get("window_font_size")
+        tokens = {"@FS_SM@": s - 1, "@FS@": s, "@FS_MD@": s + 1, "@FS_LG@": s + 2}
+        for token, px in tokens.items():
+            qss = qss.replace(token, f"{px}px")
+        return qss
     
     # File / Edit / View / Settings / About / Help methods unchanged below...
 
