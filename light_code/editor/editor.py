@@ -37,6 +37,10 @@ class BaseEditor(QsciScintilla):
         self.setMarginsFont(font)
         self.setMarginWidth(0, "00000000")
 
+    def _on_setting_changed(self, key, value):
+        if key in ("editor_font_family", "editor_font_size"):
+            self.apply_font()
+
     def _config(self):
         self.setFrameShape(QFrame.Shape.NoFrame)
 
