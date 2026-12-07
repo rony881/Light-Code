@@ -25,7 +25,17 @@ class BaseEditor(QsciScintilla):
             lexer.setDefaultColor(self.color())
             lexer.setPaper(self.paper())
             self.setLexer(lexer)
-            self.lexer().setFont(QFont(settings.get("editor_font_family")))
+        self.apply_font()
+
+    def apply_font(self):
+        font = QFont(settings.get("editor_font_family"))
+        font.setPointSize(settings.get("editor_font_size"))
+        if self.lexer():
+            self.lexer().setFont(font)
+        else:
+            self.setFont(font)
+        self.setMarginsFont(font)
+        self.setMarginWidth(0, "00000000")
 
     def _config(self):
         self.setFrameShape(QFrame.Shape.NoFrame)
