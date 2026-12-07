@@ -111,10 +111,21 @@ class SettingsWidget(BaseWidget):
         self.update_display()
 
     def update_display(self):
-        self.window_settings.window_font_family.setCurrentFont(QFont(settings.get("window_font_family")))
-        self.window_settings.window_font_size.setValue(settings.get("window_font_size"))
-        self.editor_settings.editor_font_family.setCurrentFont(QFont(settings.get("editor_font_family")))
-        self.editor_settings.editor_font_size.setValue(settings.get("editor_font_size"))
+        w, e = self.window_settings, self.editor_settings
+        widgets = [
+            w.window_font_family,
+            w.window_font_size,
+            e.editor_font_family,
+            e.editor_font_size
+        ]
+        for widget in widgets:
+            widget.blockSignals(True)
+        w.window_font_family.setCurrentFont(QFont(settings.get("window_font_family")))
+        w.window_font_size.setValue(settings.get("window_font_size"))
+        e.editor_font_family.setCurrentFont(QFont(settings.get("editor_font_family")))
+        e.editor_font_size.setValue(settings.get("editor_font_size"))
+        for widget in widgets:
+            widget.blockSignals(False)       
 
     def save(self):
         settings.set("window_font_family", self.window_settings.window_font_family.currentFont().family())
