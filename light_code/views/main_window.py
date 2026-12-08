@@ -45,8 +45,7 @@ class MainWindow(QMainWindow):
             settings.get("window_width"),
             settings.get("window_height")
         )
-        self.setStyleSheet(self.read_style_sheet())
-        self.apply_window_font()
+        self.apply_window_stylesheet()
         settings.setting_changed.connect(self._on_setting_changed)
         self.settings_widget = None
 
@@ -111,9 +110,9 @@ class MainWindow(QMainWindow):
         
     def _on_setting_changed(self, key, value):
         if key in ("window_font_family", "window_font_size"):
-            self.apply_window_font()
+            self.apply_window_stylesheet()
 
-    def apply_window_font(self):
+    def apply_window_stylesheet(self):
         font = QFont(settings.get("window_font_family"))
         font.setPixelSize(settings.get("window_font_size"))
         QApplication.setFont(font)
@@ -187,7 +186,7 @@ class MainWindow(QMainWindow):
         s = settings.get("window_font_size")
         tokens = {"@FS_SM@": s - 1, "@FS@": s, "@FS_MD@": s + 1, "@FS_LG@": s + 2}
         for token, px in tokens.items():
-            qss = qss.replace(token, f"{px}px")
+            qss = qss.replace(token, str(px))
         return qss
     
     # File / Edit / View / Settings / About / Help methods unchanged below...
@@ -386,7 +385,7 @@ class MainWindow(QMainWindow):
     def open_preferences(self):
         """Open application preferences."""
         if self.settings_widget == None:
-            self.settings_widget = SettingsWidget()
+            self.settings_widget = SettingsWidget(self)
         self.settings_widget.show()
         self.settings_widget.raise_()
         self.settings_widget.activateWindow()
