@@ -17,6 +17,7 @@ class BaseEditor(QsciScintilla):
         self.language = detect_language(file_path)
         self._config()
         self.apply_syntax_highlighter()
+        settings.setting_changed.connect(self._on_setting_changed)
 
     def apply_syntax_highlighter(self):
         lexer = get_lexer(self.language, self)
