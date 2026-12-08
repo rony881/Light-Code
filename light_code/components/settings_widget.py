@@ -71,13 +71,10 @@ class SettingsWidget(BaseWidget):
         
         self.reset_button = QPushButton("Reset")
         self.reset_button.clicked.connect(self.reset_settings)
-        self.save_button = QPushButton("Save")
-        self.save_button.clicked.connect(self.save)
 
         button_layout.addWidget(make_header("Settings"))
         button_layout.addStretch()
         button_layout.addWidget(self.reset_button)
-        button_layout.addWidget(self.save_button)
 
         self.add(button_layout)
         
@@ -107,7 +104,7 @@ class SettingsWidget(BaseWidget):
         e.editor_font_size.setKeyboardTracking(False)
 
     def reset_settings(self):
-        settings.reset()
+        settings.reset(EDITABLE_KEYS)
         self.update_display()
 
     def update_display(self):
@@ -126,13 +123,6 @@ class SettingsWidget(BaseWidget):
         e.editor_font_size.setValue(settings.get("editor_font_size"))
         for widget in widgets:
             widget.blockSignals(False)       
-
-    def save(self):
-        settings.set("window_font_family", self.window_settings.window_font_family.currentFont().family())
-        settings.set("window_font_size", self.window_settings.window_font_size.value())
-        settings.set("editor_font_family", self.editor_settings.editor_font_family.currentFont().family())
-        settings.set("editor_font_size", self.editor_settings.editor_font_size.value())
-        logger.info("Settings Saved")
 
 
 class WindowSettingsWidget(BaseWidget):
