@@ -2,10 +2,12 @@
 
 import os
 
+from PyQt6.QtGui import QFont
 from PyQt6.QtWidgets import QFrame, QLineEdit, QPlainTextEdit, QLabel, QHBoxLayout 
 from light_code.base_widgets.base_widget import BaseWidget
 from light_code.components.button import Button
 from light_code.services.run_code_service import CodeRunner
+from light_code.settings import settings
 from light_code.utils.logger import logger
 
 
@@ -14,8 +16,6 @@ OUTPUT_STYLESHEET = """
         background: #0d1117;
         color: %s;
         border: none;
-        font-family: 'Cascadia Code', 'Consolas', monospace;
-        font-size: 13px;
         selection-background-color: #1f6feb44;
     }
 """
@@ -35,8 +35,19 @@ class OutputPanel(BaseWidget):
         self.code_runner.output_received.connect(self.show_output)
         self.code_runner.error_received.connect(self.show_error)
         self.code_runner.finished.connect(self.show_finished)
+
+        settings.setting_changed.connect(self._on_setting_changed)
         
         self._setup_ui()
+
+    def apply_font(self):
+        f = QFont(settings.get("editor_font_family"))
+        f.setPointSize(settings.get("editor_font_size"))
+        self.output_view.setFont(f)
+    
+    def _on_setting_changed(self, key, value):
+        if key in ("editor_font_family", "editor_font_size"):
+            self.apply_font()
 
     def _setup_ui(self):
         self.header_frame = QFrame(self)
@@ -67,6 +78,8 @@ class OutputPanel(BaseWidget):
         self.add(self.header_frame)
         self.add(self.output_view)
         self.add(self.cmd_input)
+
+        self.apply_font()
 
     def execute_file(self, file_path: str) -> None:
         self.clear_output()
