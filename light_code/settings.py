@@ -47,9 +47,9 @@ class Settings(QObject):
     def set_to_default(self, key):
         self.set(key, DEFAULTS[key])
 
-    def reset(self):
-        for key, value in DEFAULTS.items():
+    def reset(self, keys=None):
+        for key in (keys or DEFAULTS):
             self.set_to_default(key)
-            logger.info(f"{key} set to {value}")
+            logger.info(f"{key} set to {DEFAULTS[key]}")
 
 settings = Settings()
