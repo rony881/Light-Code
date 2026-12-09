@@ -63,6 +63,7 @@ QMenu {
     background-color: #0A0E14;
     color: #B3B1AD;
     border: 1px solid #1B222D;
+    font-size: @FS@px;
 }
 QMenu::item {
     padding: 5px 20px 5px 12px;
