@@ -1,7 +1,5 @@
-import sys
-
 from PyQt6.QtCore import Qt, pyqtSignal
-from PyQt6.QtWidgets import QApplication, QFrame, QHBoxLayout, QLabel, QLineEdit, QPushButton, QScrollArea, QVBoxLayout, QWidget
+from PyQt6.QtWidgets import QFrame, QHBoxLayout, QLabel, QLineEdit, QPushButton, QScrollArea, QVBoxLayout, QWidget
 
 
 THEMES = [
@@ -81,7 +79,7 @@ class ThemeCard(QFrame):
         super().mousePressEvent(event)
 
 
-class ThemeSelector(QWidget):
+class ThemePickerWidget(QWidget):
     theme_changed = pyqtSignal(str)
 
     def __init__(self, parent=None, current_theme="Light Code Dark"):
