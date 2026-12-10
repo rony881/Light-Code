@@ -1,7 +1,8 @@
-from PyQt6.QtCore import Qt, pyqtSignal
-from PyQt6.QtWidgets import QFrame, QHBoxLayout, QLabel, QLineEdit, QPushButton, QScrollArea, QVBoxLayout
+import sys
 
-from light_code.base_widgets.base_widget import BaseWidget
+from PyQt6.QtCore import Qt, pyqtSignal
+from PyQt6.QtWidgets import QApplication, QFrame, QHBoxLayout, QLabel, QLineEdit, QPushButton, QScrollArea, QVBoxLayout, QWidget
+
 
 THEMES = [
     "Light Code Dark",
@@ -20,6 +21,7 @@ class ThemeCard(QFrame):
 
         self.setFixedHeight(78)
         self.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.setup_ui()
 
     def setup_ui(self):
         layout = QHBoxLayout(self)
@@ -30,13 +32,14 @@ class ThemeCard(QFrame):
         name_label.setStyleSheet("""
             color: #d4d4d8;
             font-size: 13px;
+            border: none;
         """)
         layout.addWidget(name_label)
         layout.addStretch()
         
         self.check = QLabel("✓")
         self.check.setStyleSheet(
-                    "color: #89b4fa; font-size: 16px; font-weight: bold;"
+          "color: #89b4fa; font-size: 16px; font-weight: bold;border: none;"
         )
         self.check.hide()
         layout.addWidget(self.check)
@@ -78,8 +81,7 @@ class ThemeCard(QFrame):
         super().mousePressEvent(event)
 
 
-
-class ThemeSelector(BaseWidget):
+class ThemeSelector(QWidget):
     theme_changed = pyqtSignal(str)
 
     def __init__(self, parent=None, current_theme="Light Code Dark"):
@@ -140,7 +142,7 @@ class ThemeSelector(BaseWidget):
         self.scroll_area.setWidgetResizable(True)
         self.scroll_area.setFrameShape(QFrame.Shape.NoFrame)
 
-        self.container = BaseWidget()
+        self.container = QWidget()
         self.theme_layout = QVBoxLayout(self.container)
         self.theme_layout.setContentsMargins(0, 0, 4, 0)
         self.theme_layout.setSpacing(5)
@@ -177,6 +179,7 @@ class ThemeSelector(BaseWidget):
         footer.addWidget(self.apply_btn)
 
         main_layout.addLayout(footer)
+        self.populate_themes()
 
     def populate_themes(self):
         for name in THEMES:
@@ -199,3 +202,6 @@ class ThemeSelector(BaseWidget):
         self.theme_changed.emit(
             self.current_theme,
         )
+
+    def filter_themes(self):
+        ...
