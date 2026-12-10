@@ -3,6 +3,11 @@ from PyQt6.QtWidgets import QFrame, QHBoxLayout, QLabel, QLineEdit, QPushButton,
 
 from light_code.base_widgets.base_widget import BaseWidget
 
+THEMES = [
+    "Light Code Dark",
+    "Light Code Light",
+    "Moon Night"
+]
 
 class ThemeCard(QFrame):
     clicked = pyqtSignal(str)
@@ -75,7 +80,7 @@ class ThemeCard(QFrame):
 
 
 class ThemeSelector(BaseWidget):
-    theme_changed = pyqtSignal(str, dict)
+    theme_changed = pyqtSignal(str)
 
     def __init__(self, parent=None, current_theme="Light Code Dark"):
         super().__init__(parent)
@@ -174,8 +179,8 @@ class ThemeSelector(BaseWidget):
         main_layout.addLayout(footer)
 
     def populate_themes(self):
-        for name, theme in THEMES.items():
-            card = ThemeCard(name, theme)
+        for name in THEMES:
+            card = ThemeCard(name)
             card.clicked.connect(self.select_theme)
 
             self.themes[name] = card
@@ -193,6 +198,4 @@ class ThemeSelector(BaseWidget):
     def apply_theme(self):
         self.theme_changed.emit(
             self.current_theme,
-            THEMES[self.current_theme],
         )
-
