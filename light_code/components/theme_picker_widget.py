@@ -1,5 +1,7 @@
+import sys
+
 from PyQt6.QtCore import Qt, pyqtSignal
-from PyQt6.QtWidgets import QFrame, QHBoxLayout, QLabel, QLineEdit, QPushButton, QScrollArea, QVBoxLayout, QWidget
+from PyQt6.QtWidgets import QApplication, QFrame, QHBoxLayout, QLabel, QLineEdit, QPushButton, QScrollArea, QVBoxLayout, QWidget
 
 
 THEMES = [
@@ -202,4 +204,6 @@ class ThemePickerWidget(QWidget):
         )
 
     def filter_themes(self):
-        ...
+        query = self.search.text().strip().lower()
+        for name, card in self.themes.items():
+            card.setVisible(query in name.lower())
