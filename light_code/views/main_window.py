@@ -13,6 +13,7 @@ from PyQt6.QtWidgets import (
 )
 
 from light_code.components.settings_widget import SettingsWidget
+from light_code.components.theme_picker_widget import ThemePickerWidget
 from light_code.config import STYLE_SHEET_FILE, WINDOW_LOGO
 from light_code.editor.editor import BaseEditor
 from light_code.services.file_service import UnsupportedFileError, read_file, rename_file, write_file
@@ -48,6 +49,7 @@ class MainWindow(QMainWindow):
         self.apply_window_stylesheet()
         settings.setting_changed.connect(self._on_setting_changed)
         self.settings_widget = None
+        self.themes_picker = None
 
         # ============= Central Widget ============
         self.central_widget = BaseWidget()
@@ -392,7 +394,11 @@ class MainWindow(QMainWindow):
 
     def open_theme_settings(self):
         """Open theme settings."""
-        pass
+        if self.themes_picker == None:
+            self.themes_picker = ThemePickerWidget()
+        self.themes_picker.show()
+        self.themes_picker.raise_()
+        self.themes_picker.activateWindow()
 
     # ─────────────────────────────────────────────
     # About
