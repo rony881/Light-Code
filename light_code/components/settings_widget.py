@@ -6,7 +6,9 @@ from PyQt6.QtWidgets import (
     QHBoxLayout,
     QLabel,
     QPushButton,
-    QSpinBox
+    QSpinBox,
+    QVBoxLayout,
+    QWidget
 )
 
 from light_code.base_widgets.base_widget import BaseWidget
@@ -46,6 +48,42 @@ def make_subheader(text: str):
     sub_header =make_header(text=text)
     sub_header.setStyleSheet(subheader_stylesheet)
     return sub_header
+
+
+class SettingRow(QWidget):
+    def __init__(self, parent, title: str, description: str = "") -> None:
+        super().__init__(parent)
+
+        layout = QHBoxLayout(self)
+        layout.setContentsMargins(0, 12, 0, 12)
+        layout.setSpacing(20)
+        
+        text_layout = QVBoxLayout()
+        text_layout.setSpacing(4)
+        
+        title_label = QLabel(title)
+        title_label.setStyleSheet("""
+            color: #e4e4e7;
+            font-size: 13px;
+            font-weight: 500;
+        """)
+
+        text_layout.addWidget(title_label)
+
+        if description:
+            description_label = QLabel(description)
+            description_label.setWordWrap(True)
+            description_label.setStyleSheet("""
+                color: #9299a5;
+                font-size: 11px;
+            """)
+            text_layout.addWidget(description_label)
+
+        layout.addLayout(text_layout, 1)
+
+        self.control_layout = QHBoxLayout()
+        layout.addLayout(self.control_layout)
+
 
 class SettingsWidget(BaseWidget):
     settings_changed = pyqtSignal(str) 
