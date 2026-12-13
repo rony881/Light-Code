@@ -87,6 +87,33 @@ class SettingRow(QWidget):
     def add_control(self, widget):
         self.control_layout.addWidget(widget)
 
+class SettingsPage(QWidget):
+    def __init__(self, title, description: str = "" ) -> None:
+        super().__init__()
+        
+        self.main_layout = QVBoxLayout(self)
+        self.main_layout.setContentsMargins(25, 22, 25, 22)
+        self.main_layout.setSpacing(10)
+        
+        heading = QLabel(title)
+        heading.setStyleSheet("""
+            color: #e4e4e7;
+            font-size: 21px;
+            font-weight: 600;
+        """)
+
+        self.main_layout.addWidget(heading)
+
+        if description:
+            subtitle = QLabel(description)
+            subtitle.setStyleSheet("""
+                color: #9299a5;
+                font-size: 12px;
+            """)
+            self.main_layout.addWidget(subtitle)
+            
+        self.main_layout.addSpacing(15)
+
 
 class SettingsWidget(BaseWidget):
     settings_changed = pyqtSignal(str) 
