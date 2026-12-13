@@ -3,6 +3,7 @@ from PyQt6.QtCore import Qt, pyqtSignal
 from PyQt6.QtGui import QFont
 from PyQt6.QtWidgets import (
     QFontComboBox,
+    QFrame,
     QHBoxLayout,
     QLabel,
     QPushButton,
@@ -114,6 +115,14 @@ class SettingsPage(QWidget):
             
         self.main_layout.addSpacing(15)
 
+    def add_setting(self, row):
+        self.main_layout.addWidget(row)
+
+        separator = QFrame()
+        separator.setFrameShape(QFrame.Shape.HLine)
+        separator.setStyleSheet("background: #303641; max-height: 1px;")
+
+        self.main_layout.addWidget(separator)
 
 class SettingsWidget(BaseWidget):
     settings_changed = pyqtSignal(str) 
