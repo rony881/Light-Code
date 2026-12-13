@@ -1,13 +1,20 @@
 import sys
 
 from PyQt6.QtCore import Qt, pyqtSignal
-from PyQt6.QtWidgets import QApplication, QFrame, QHBoxLayout, QLabel, QLineEdit, QPushButton, QScrollArea, QVBoxLayout, QWidget
+from PyQt6.QtWidgets import (
+    QFrame,
+    QHBoxLayout,
+    QLabel,
+    QLineEdit,
+    QPushButton,
+    QScrollArea,
+    QVBoxLayout,
+    QWidget
+)
 
 
 THEMES = [
     "Light Code Dark",
-    "Light Code Light",
-    "Moon Night"
 ]
 
 class ThemeCard(QFrame):
