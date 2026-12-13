@@ -84,6 +84,9 @@ class SettingRow(QWidget):
         self.control_layout = QHBoxLayout()
         layout.addLayout(self.control_layout)
 
+    def add_control(self, widget):
+        self.control_layout.addWidget(widget)
+
 
 class SettingsWidget(BaseWidget):
     settings_changed = pyqtSignal(str) 
