@@ -2,6 +2,7 @@
 from PyQt6.QtCore import QSettings, Qt, pyqtSignal
 from PyQt6.QtGui import QFont
 from PyQt6.QtWidgets import (
+    QCheckBox,
     QFontComboBox,
     QFrame,
     QHBoxLayout,
@@ -282,7 +283,42 @@ class NewSettingsWidget(QWidget):
         ...
 
     def create_general_page(self):
-        ...
+        page = SettingsPage(
+            "General",
+            "Configure general application preferences."
+        )
+
+        self.auto_save = QCheckBox()
+        self.auto_save.stateChanged.connect(
+            lambda value: self.save_setting(
+                "general/auto_save", bool(value)
+            )
+        )
+
+        row = SettingRow(
+            "Auto Save",
+            "Automatically save files when changes are made."
+        )
+        row.add_control(self.auto_save)
+        page.add_setting(row)
+
+        self.restore_session = QCheckBox()
+        self.restore_session.stateChanged.connect(
+            lambda value: self.save_setting(
+                "general/restore_session", bool(value)
+            )
+        )
+
+        row = SettingRow(
+            "Restore Session",
+            "Restore previously opened files when launching."
+        )
+        row.add_control(self.restore_session)
+        page.add_setting(row)
+
+        page.main_layout.addStretch()
+
+        return page
 
     def create_editor_page(self):
         ...
@@ -297,6 +333,9 @@ class NewSettingsWidget(QWidget):
         ...
         
     def reset_settings(self):
+        ...
+
+    def save_setting(self, key, value):
         ...
 
 
