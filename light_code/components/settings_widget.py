@@ -1,5 +1,5 @@
 
-from PyQt6.QtCore import Qt, pyqtSignal
+from PyQt6.QtCore import QSettings, Qt, pyqtSignal
 from PyQt6.QtGui import QFont
 from PyQt6.QtWidgets import (
     QFontComboBox,
@@ -123,6 +123,22 @@ class SettingsPage(QWidget):
         separator.setStyleSheet("background: #303641; max-height: 1px;")
 
         self.main_layout.addWidget(separator)
+
+class NewSettingsWidget(QWidget):
+    
+    setting_changed = pyqtSignal(str, object)
+
+    def __init__(self, parent) -> None:
+        super().__init__(parent)
+
+        self.settings = QSettings(
+            organization= "Rony",
+            application= "Light Code"
+        )
+        self.pages = {}
+        self.navigations_buttons = {}
+
+
 
 class SettingsWidget(BaseWidget):
     settings_changed = pyqtSignal(str) 
