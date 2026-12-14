@@ -6,6 +6,7 @@ from PyQt6.QtWidgets import (
     QFrame,
     QHBoxLayout,
     QLabel,
+    QLineEdit,
     QPushButton,
     QSpinBox,
     QVBoxLayout,
@@ -137,6 +138,62 @@ class NewSettingsWidget(QWidget):
         )
         self.pages = {}
         self.navigations_buttons = {}
+
+    def setup_ui(self):
+        main_layout = QHBoxLayout(self)
+        main_layout.setContentsMargins(0, 0, 0, 0)
+        main_layout.setSpacing(0)
+
+        # Sidebar
+        sidebar = QFrame()
+        sidebar.setFixedWidth(200)
+        sidebar.setStyleSheet("""
+            QFrame {
+                background: #191d25;
+                border-right: 1px solid #303641;
+            }
+        """)
+
+        sidebar_layout = QVBoxLayout(sidebar)
+        sidebar_layout.setContentsMargins(12, 20, 12, 15)
+        sidebar_layout.setSpacing(5)
+
+        title = QLabel("Settings")
+        title.setStyleSheet("""
+            color: #e4e4e7;
+            font-size: 19px;
+            font-weight: 600;
+            padding: 0 8px 12px 8px;
+        """)
+        
+        sidebar_layout.addWidget(title)
+
+        self.search = QLineEdit()
+        self.search.setPlaceholderText("Search settings...")
+        self.search.setClearButtonEnabled(True)
+        self.search.setStyleSheet("""
+            QLineEdit {
+                background: #20242d;
+                color: #e4e4e7;
+                border: 1px solid #383e49;
+                border-radius: 6px;
+                padding: 8px;
+                font-size: 11px;
+            }
+            QLineEdit:focus {
+                border-color: #89b4fa;
+            }
+        """)
+        self.search.textChanged.connect(self.search_settings)
+
+        sidebar_layout.addWidget(self.search)
+        sidebar_layout.addSpacing(12)
+
+        navigation_items = [
+            ("General", "⚙"),
+            ("Editor", "▤"),
+            ("Appearance", "◐"),
+        ]
 
 
 
