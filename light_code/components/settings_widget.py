@@ -9,6 +9,7 @@ from PyQt6.QtWidgets import (
     QLineEdit,
     QPushButton,
     QSpinBox,
+    QStackedWidget,
     QVBoxLayout,
     QWidget
 )
@@ -137,7 +138,7 @@ class NewSettingsWidget(QWidget):
             application= "Light Code"
         )
         self.pages = {}
-        self.navigations_buttons = {}
+        self.navigation_buttons = {}
 
     def setup_ui(self):
         main_layout = QHBoxLayout(self)
@@ -195,6 +196,99 @@ class NewSettingsWidget(QWidget):
             ("Appearance", "◐"),
         ]
 
+        for name, icon in navigation_items:
+
+            button = QPushButton(f"{icon}   {name}")
+            button.setCursor(Qt.CursorShape.PointingHandCursor)
+            button.setCheckable(True)
+
+            button.setStyleSheet("""
+                QPushButton {
+                    text-align: left;
+                    color: #aeb5c2;
+                    background: transparent;
+                    border: none;
+                    border-radius: 6px;
+                    padding: 10px;
+                    font-size: 12px;
+                }
+
+                QPushButton:hover {
+                    background: #252b35;
+                }
+
+                QPushButton:checked {
+                    background: #303642;
+                    color: #89b4fa;
+                }
+            """)
+
+            button.clicked.connect(
+                lambda checked, n=name: self.show_page(n)
+            )
+
+            sidebar_layout.addWidget(button)
+            self.navigation_buttons[name] = button
+
+        sidebar_layout.addStretch()
+
+        reset_button = QPushButton("↺   Reset to defaults")
+        reset_button.setCursor(Qt.CursorShape.PointingHandCursor)
+
+        reset_button.setStyleSheet("""
+            QPushButton {
+                color: #9299a5;
+                background: transparent;
+                border: none;
+                padding: 9px;
+                text-align: left;
+                font-size: 11px;
+            }
+            QPushButton:hover {
+                color: #f38ba8;
+                background: #252b35;
+                border-radius: 6px;
+            }
+        """)
+
+        reset_button.clicked.connect(self.reset_settings)
+
+        sidebar_layout.addWidget(reset_button)
+
+        main_layout.addWidget(sidebar)
+
+        # Content area
+        self.stack = QStackedWidget()
+
+        self.stack.setStyleSheet("""
+            QStackedWidget {
+                background: #1f232c;
+            }
+        """)
+
+        self.create_pages()
+
+        main_layout.addWidget(self.stack, 1)
+
+        self.show_page("General")
+
+        self.setStyleSheet("""
+            SettingsWidget {
+                background: #1f232c;
+            }
+        """)
+        
+    def create_pages(self):
+        ...
+
+    def search_settings(self):
+        ...
+
+    def show_page(self, n):
+        ...
+        
+    def reset_settings(self):
+        ...
 
 
 class SettingsWidget(BaseWidget):
