@@ -519,7 +519,8 @@ class NewSettingsWidget(QWidget):
         ...
 
     def save_setting(self, key, value):
-        ...
+        self.settings.setValue(key, value)
+        self.setting_changed.emit(key, value)
 
 
 class SettingsWidget(BaseWidget):
