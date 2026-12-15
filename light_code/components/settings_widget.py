@@ -10,6 +10,7 @@ from PyQt6.QtWidgets import (
     QLabel,
     QLineEdit,
     QPushButton,
+    QScrollArea,
     QSpinBox,
     QStackedWidget,
     QVBoxLayout,
@@ -281,7 +282,19 @@ class NewSettingsWidget(QWidget):
         """)
         
     def create_pages(self):
-        ...
+        self.pages["General"] = self.create_general_page()
+        self.pages["Editor"] = self.create_editor_page()
+        self.pages["Appearance"] = self.create_appearance_page()
+
+        for page in self.pages.values():
+
+            scroll = QScrollArea()
+            scroll.setWidgetResizable(True)
+            scroll.setFrameShape(QFrame.Shape.NoFrame)
+
+            scroll.setWidget(page)
+
+            self.stack.addWidget(scroll)
 
     def create_general_page(self):
         page = SettingsPage(
@@ -492,7 +505,7 @@ class NewSettingsWidget(QWidget):
         row.add_control(self.ui_scale)
         page.add_setting(row)
 
-        page.layout.addStretch()
+        page.main_layout.addStretch()
 
         return page
 
