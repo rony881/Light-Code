@@ -433,7 +433,68 @@ class NewSettingsWidget(QWidget):
         return page
 
     def create_appearance_page(self):
+        page = SettingsPage(
+            "Appearance",
+            "Personalize the appearance of Light Code."
+        )
 
+        self.theme_combo = QComboBox()
+
+        self.theme_combo.addItems([
+            "Ayu Dark",
+            "Ayu Mirage",
+            "One Dark",
+            "Dracula",
+            "Nord",
+            "GitHub Dark",
+            "Tokyo Night",
+            "Catppuccin Mocha",
+            "Gruvbox Dark",
+            "Ayu Light",
+            "GitHub Light",
+            "Catppuccin Latte",
+        ])
+
+        self.theme_combo.setFixedWidth(165)
+
+        self.theme_combo.currentTextChanged.connect(
+            lambda value: self.save_setting(
+                "appearance/theme", value
+            )
+        )
+
+        row = SettingRow(
+            "Color Theme",
+            "Select your preferred editor theme."
+        )
+
+        row.add_control(self.theme_combo)
+        page.add_setting(row)
+
+        # UI Scale
+
+        self.ui_scale = QSpinBox()
+        self.ui_scale.setRange(75, 150)
+        self.ui_scale.setSuffix("%")
+        self.ui_scale.setFixedWidth(80)
+
+        self.ui_scale.valueChanged.connect(
+            lambda value: self.save_setting(
+                "appearance/ui_scale", value
+            )
+        )
+
+        row = SettingRow(
+            "UI Scale",
+            "Adjust the application interface size."
+        )
+
+        row.add_control(self.ui_scale)
+        page.add_setting(row)
+
+        page.layout.addStretch()
+
+        return page
 
     def search_settings(self):
         ...
