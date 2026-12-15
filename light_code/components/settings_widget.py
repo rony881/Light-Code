@@ -3,6 +3,7 @@ from PyQt6.QtCore import QSettings, Qt, pyqtSignal
 from PyQt6.QtGui import QFont
 from PyQt6.QtWidgets import (
     QCheckBox,
+    QComboBox,
     QFontComboBox,
     QFrame,
     QHBoxLayout,
@@ -321,10 +322,118 @@ class NewSettingsWidget(QWidget):
         return page
 
     def create_editor_page(self):
-        ...
+        page = SettingsPage(
+            "Editor",
+            "Customize your coding environment."
+        )
+
+        # Font family
+
+        self.font_family = QComboBox()
+        self.font_family.setEditable(True)
+
+        self.font_family.addItems([
+            "JetBrains Mono",
+            "Fira Code",
+            "Cascadia Code",
+            "Ubuntu Mono",
+            "Monospace",
+        ])
+
+        self.font_family.setFixedWidth(155)
+
+        self.font_family.currentTextChanged.connect(
+            lambda value: self.save_setting(
+                "editor/font_family", value
+            )
+        )
+
+        row = SettingRow(
+            "Font Family",
+            "Choose the editor's font family."
+        )
+        row.add_control(self.font_family)
+        page.add_setting(row)
+
+        # Font size
+
+        self.font_size = QSpinBox()
+        self.font_size.setRange(8, 40)
+        self.font_size.setFixedWidth(80)
+
+        self.font_size.valueChanged.connect(
+            lambda value: self.save_setting(
+                "editor/font_size", value
+            )
+        )
+
+        row = SettingRow(
+            "Font Size",
+            "Adjust the editor text size."
+        )
+        row.add_control(self.font_size)
+        page.add_setting(row)
+
+        # Tab size
+
+        self.tab_size = QSpinBox()
+        self.tab_size.setRange(1, 16)
+        self.tab_size.setFixedWidth(80)
+
+        self.tab_size.valueChanged.connect(
+            lambda value: self.save_setting(
+                "editor/tab_size", value
+            )
+        )
+
+        row = SettingRow(
+            "Tab Size",
+            "Number of spaces used for indentation."
+        )
+        row.add_control(self.tab_size)
+        page.add_setting(row)
+
+        # Checkboxes
+
+        editor_options = [
+            ("Word Wrap", "editor/word_wrap",
+             "Wrap long lines automatically."),
+
+            ("Line Numbers", "editor/line_numbers",
+             "Show line numbers in the editor."),
+
+            ("Auto Indent", "editor/auto_indent",
+             "Automatically indent new lines."),
+
+            ("Minimap", "editor/minimap",
+             "Show a code overview beside the editor."),
+        ]
+
+        self.editor_checks = {}
+
+        for name, key, description in editor_options:
+
+            checkbox = QCheckBox()
+
+            checkbox.stateChanged.connect(
+                lambda value, k=key: self.save_setting(
+                    k, bool(value)
+                )
+            )
+
+            self.editor_checks[key] = checkbox
+
+            row = SettingRow(name, description)
+            row.add_control(checkbox)
+
+            page.add_setting(row)
+
+        page.main_layout.addStretch()
+
+        return page
 
     def create_appearance_page(self):
-        ...
+
 
     def search_settings(self):
         ...
