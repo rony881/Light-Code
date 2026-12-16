@@ -554,6 +554,72 @@ class NewSettingsWidget(QWidget):
                 if text in label.text().lower():
                     self.show_page(name)
                     return
+
+    def load_settings(self):
+
+        self.auto_save.setChecked(
+            self.settings.value(
+                "general/auto_save",
+                DEFAULT_SETTINGS["general/auto_save"],
+                type=bool
+            )
+        )
+
+        self.restore_session.setChecked(
+            self.settings.value(
+                "general/restore_session",
+                DEFAULT_SETTINGS["general/restore_session"],
+                type=bool
+            )
+        )
+
+        self.font_family.setCurrentText(
+            self.settings.value(
+                "editor/font_family",
+                DEFAULT_SETTINGS["editor/font_family"]
+            )
+        )
+
+        self.font_size.setValue(
+            self.settings.value(
+                "editor/font_size",
+                DEFAULT_SETTINGS["editor/font_size"],
+                type=int
+            )
+        )
+
+        self.tab_size.setValue(
+            self.settings.value(
+                "editor/tab_size",
+                DEFAULT_SETTINGS["editor/tab_size"],
+                type=int
+            )
+        )
+
+        for key, checkbox in self.editor_checks.items():
+
+            checkbox.setChecked(
+                self.settings.value(
+                    key,
+                    DEFAULT_SETTINGS[key],
+                    type=bool
+                )
+            )
+
+        self.theme_combo.setCurrentText(
+            self.settings.value(
+                "appearance/theme",
+                DEFAULT_SETTINGS["appearance/theme"]
+            )
+        )
+
+        self.ui_scale.setValue(
+            self.settings.value(
+                "appearance/ui_scale",
+                DEFAULT_SETTINGS["appearance/ui_scale"],
+                type=int
+            )
+        )
         
     def reset_settings(self):
 
