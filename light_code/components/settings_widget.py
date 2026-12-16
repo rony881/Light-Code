@@ -9,6 +9,7 @@ from PyQt6.QtWidgets import (
     QHBoxLayout,
     QLabel,
     QLineEdit,
+    QMessageBox,
     QPushButton,
     QScrollArea,
     QSpinBox,
@@ -44,6 +45,22 @@ EDITABLE_KEYS = [
     "window_font_family", "window_font_size",
     "editor_font_family", "editor_font_size",
 ]
+
+DEFAULT_SETTINGS = {
+    "general/auto_save": False,
+    "general/restore_session": True,
+
+    "editor/font_family": "JetBrains Mono",
+    "editor/font_size": 13,
+    "editor/tab_size": 4,
+    "editor/word_wrap": False,
+    "editor/line_numbers": True,
+    "editor/auto_indent": True,
+    "editor/minimap": False,
+
+    "appearance/theme": "Ayu Dark",
+    "appearance/ui_scale": 100,
+}
 
 def make_header(text: str):
     header = QLabel(text=text)
@@ -539,7 +556,27 @@ class NewSettingsWidget(QWidget):
                     return
         
     def reset_settings(self):
-        ...
+
+        answer = QMessageBox.question(
+            self,
+            "Reset Settings",
+            "Are you sure you want to restore default settings?",
+            QMessageBox.StandardButton.Yes |
+            QMessageBox.StandardButton.No
+        )
+
+        if answer != QMessageBox.StandardButton.Yes:
+            return
+
+        self.settings.clear()
+
+        for key, value in DEFAULT_SETTINGS.items():
+            self.settings.setValue(key, value)
+
+        self.load_settings()
+
+        for key, value in DEFAULT_SETTINGS.items():
+            self.setting_changed.emit(key, value)
 
     def save_setting(self, key, value):
         self.settings.setValue(key, value)
