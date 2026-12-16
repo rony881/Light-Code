@@ -509,10 +509,17 @@ class NewSettingsWidget(QWidget):
 
         return page
 
-    def search_settings(self):
-        ...
+    def show_page(self, name):
 
-    def show_page(self, n):
+        page_names = list(self.pages.keys())
+        index = page_names.index(name)
+
+        self.stack.setCurrentIndex(index)
+
+        for page_name, button in self.navigation_buttons.items():
+            button.setChecked(page_name == name)
+        
+    def search_settings(self):
         ...
         
     def reset_settings(self):
