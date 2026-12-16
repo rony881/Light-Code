@@ -519,8 +519,24 @@ class NewSettingsWidget(QWidget):
         for page_name, button in self.navigation_buttons.items():
             button.setChecked(page_name == name)
         
-    def search_settings(self):
-        ...
+    def search_settings(self, text):
+
+        if not text.strip():
+            return
+
+        text = text.lower()
+
+        for name, page in self.pages.items():
+
+            if text in name.lower():
+                self.show_page(name)
+                return
+
+            for label in page.findChildren(QLabel):
+
+                if text in label.text().lower():
+                    self.show_page(name)
+                    return
         
     def reset_settings(self):
         ...
