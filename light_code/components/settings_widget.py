@@ -145,7 +145,7 @@ class SettingsPage(QWidget):
 
         self.main_layout.addWidget(separator)
 
-class NewSettingsWidget(QWidget):
+class SettingsWidget(QWidget):
     
     setting_changed = pyqtSignal(str, object)
 
@@ -651,82 +651,82 @@ class NewSettingsWidget(QWidget):
         self.setting_changed.emit(key, value)
 
 
-class SettingsWidget(BaseWidget):
-    settings_changed = pyqtSignal(str) 
-    window_font_changed = pyqtSignal(str)
+# class SettingsWidget(BaseWidget):
+#     settings_changed = pyqtSignal(str) 
+#     window_font_changed = pyqtSignal(str)
     
-    def __init__(self, parent=None) -> None:
-        super().__init__(parent)
-        self.setWindowFlag(Qt.WindowType.Window)
-        self.setWindowTitle("Light Code Settings")
-        self.resize(420, 500)
-        self.setStyleSheet(STYLESHEET)
+#     def __init__(self, parent=None) -> None:
+#         super().__init__(parent)
+#         self.setWindowFlag(Qt.WindowType.Window)
+#         self.setWindowTitle("Light Code Settings")
+#         self.resize(420, 500)
+#         self.setStyleSheet(STYLESHEET)
         
-        self.setup_ui()
-        self.connect_changes()
-        self.update_display()
+#         self.setup_ui()
+#         self.connect_changes()
+#         self.update_display()
     
-    def setup_ui(self):    
-        self.main_layout.setContentsMargins(10,15,15,15)
-        self.main_layout.setSpacing(16)
+#     def setup_ui(self):    
+#         self.main_layout.setContentsMargins(10,15,15,15)
+#         self.main_layout.setSpacing(16)
 
-        # Buttons
-        button_layout = QHBoxLayout()
+#         # Buttons
+#         button_layout = QHBoxLayout()
         
-        self.reset_button = QPushButton("Reset")
-        self.reset_button.clicked.connect(self.reset_settings)
+#         self.reset_button = QPushButton("Reset")
+#         self.reset_button.clicked.connect(self.reset_settings)
 
-        button_layout.addWidget(make_header("Settings"))
-        button_layout.addStretch()
-        button_layout.addWidget(self.reset_button)
+#         button_layout.addWidget(make_header("Settings"))
+#         button_layout.addStretch()
+#         button_layout.addWidget(self.reset_button)
 
-        self.add(button_layout)
+#         self.add(button_layout)
         
-        # Window Settings
-        self.window_settings = WindowSettingsWidget(self)
-        self.add(self.window_settings)
+#         # Window Settings
+#         self.window_settings = WindowSettingsWidget(self)
+#         self.add(self.window_settings)
 
-        # Editor settings
-        self.editor_settings = EditorSettingsWidget(self)
-        self.add(self.editor_settings)
+#         # Editor settings
+#         self.editor_settings = EditorSettingsWidget(self)
+#         self.add(self.editor_settings)
        
-        self.main_layout.addStretch()
+#         self.main_layout.addStretch()
         
-    def connect_changes(self):
-        w = self.window_settings
-        e = self.editor_settings
-        w.window_font_family.currentFontChanged.connect(
-            lambda f: settings.set("window_font_family", f.family())
-        )
-        w.window_font_size.valueChanged.connect(
-            lambda v: settings.set("window_font_size", v))
-        e.editor_font_family.currentFontChanged.connect(
-            lambda f: settings.set("editor_font_family", f.family()))
-        e.editor_font_size.valueChanged.connect(
-            lambda v: settings.set("editor_font_size", v))
-        w.window_font_size.setKeyboardTracking(False)
-        e.editor_font_size.setKeyboardTracking(False)
+#     def connect_changes(self):
+#         w = self.window_settings
+#         e = self.editor_settings
+#         w.window_font_family.currentFontChanged.connect(
+#             lambda f: settings.set("window_font_family", f.family())
+#         )
+#         w.window_font_size.valueChanged.connect(
+#             lambda v: settings.set("window_font_size", v))
+#         e.editor_font_family.currentFontChanged.connect(
+#             lambda f: settings.set("editor_font_family", f.family()))
+#         e.editor_font_size.valueChanged.connect(
+#             lambda v: settings.set("editor_font_size", v))
+#         w.window_font_size.setKeyboardTracking(False)
+#         e.editor_font_size.setKeyboardTracking(False)
 
-    def reset_settings(self):
-        settings.reset(EDITABLE_KEYS)
-        self.update_display()
+#     def reset_settings(self):
+#         settings.reset(EDITABLE_KEYS)
+#         self.update_display()
 
-    def update_display(self):
-        w, e = self.window_settings, self.editor_settings
-        widgets = [
-            w.window_font_family,
-            w.window_font_size,
-            e.editor_font_family,
-            e.editor_font_size
-        ]
-        for widget in widgets:
-            widget.blockSignals(True)
-        w.window_font_family.setCurrentFont(QFont(settings.get("window_font_family")))
-        w.window_font_size.setValue(settings.get("window_font_size"))
-        e.editor_font_family.setCurrentFont(QFont(settings.get("editor_font_family")))
-        e.editor_font_size.setValue(settings.get("editor_font_size"))
-        for widget in widgets:
-            widget.blockSignals(False)       
+#     def update_display(self):
+#         w, e = self.window_settings, self.editor_settings
+#         widgets = [
+#             w.window_font_family,
+#             w.window_font_size,
+#             e.editor_font_family,
+#             e.editor_font_size
+#         ]
+#         for widget in widgets:
+#             widget.blockSignals(True)
+#         w.window_font_family.setCurrentFont(QFont(settings.get("window_font_family")))
+#         w.window_font_size.setValue(settings.get("window_font_size"))
+#         e.editor_font_family.setCurrentFont(QFont(settings.get("editor_font_family")))
+#         e.editor_font_size.setValue(settings.get("editor_font_size"))
+#         for widget in widgets:
+#             widget.blockSignals(False)       
 
 
 class WindowSettingsWidget(BaseWidget):
