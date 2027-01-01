@@ -387,7 +387,7 @@ class MainWindow(QMainWindow):
     def open_preferences(self):
         """Open application preferences."""
         if self.settings_widget == None:
-            self.settings_widget = SettingsWidget(self)
+            self.settings_widget = SettingsWidget()
         self.settings_widget.show()
         self.settings_widget.raise_()
         self.settings_widget.activateWindow()
