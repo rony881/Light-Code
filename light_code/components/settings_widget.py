@@ -20,7 +20,6 @@ from PyQt6.QtWidgets import (
 
 from light_code.base_widgets.base_widget import BaseWidget
 from light_code.settings import settings
-from light_code.utils.logger import logger
 
 header_stylesheet = """
 QLabel{
@@ -159,6 +158,9 @@ class NewSettingsWidget(QWidget):
         )
         self.pages = {}
         self.navigation_buttons = {}
+        
+        self.setup_ui()
+        self.load_settings()
 
     def setup_ui(self):
         main_layout = QHBoxLayout(self)
